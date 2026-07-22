@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<VBox spacing="10"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="app.MapController">
+
+    <HBox spacing="10" styleClass="map-toolbar">
+        <Button fx:id="addPinBtn" text="Add Pin on Map" onAction="#startAddPinMode" styleClass="map-toolbar-button"/>
+        <Button fx:id="usePinBtn" text="Use Selected Pin" onAction="#useSelectedPin" styleClass="map-toolbar-button"/>
+        <Button fx:id="deleteLastBtn" text="Delete Last Pin" onAction="#deleteLastPin" styleClass="map-toolbar-button"/>
+        <Button fx:id="deleteAllBtn" text="Delete All Pins" onAction="#deleteAllPins" styleClass="map-toolbar-button"/>
+    </HBox>
+
+    <WebView fx:id="webView" VBox.vgrow="ALWAYS"/>
+
+</VBox>

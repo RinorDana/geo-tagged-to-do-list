@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="app.TasksController"
+      spacing="18"
+      styleClass="tasks-root">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <VBox spacing="16" styleClass="tasks-card">
+        <Label fx:id="titleLabel" text="Your Tasks" styleClass="tasks-title"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="sortLabel" text="Sort by:" styleClass="tasks-count"/>
+            <ComboBox fx:id="sortComboBox" prefWidth="160"/>
+        </HBox>
+
+        <HBox spacing="14" VBox.vgrow="ALWAYS">
+            <ListView fx:id="taskListView" HBox.hgrow="ALWAYS" styleClass="tasks-list"/>
+
+            <VBox fx:id="detailsPanel" spacing="10" prefWidth="250" styleClass="task-details-panel">
+                <Label fx:id="detailsTitleLabel" text="Select a task" styleClass="task-details-title" wrapText="true"/>
+                <Label fx:id="detailsDueLabel" text="" styleClass="task-details-text" wrapText="true"/>
+                <Label fx:id="detailsTimeLabel" text="" styleClass="task-details-text" wrapText="true"/>
+                <Label fx:id="detailsImportantLabel" text="" styleClass="task-details-text" wrapText="true"/>
+                <Label fx:id="detailsLocationLabel" text="" styleClass="task-details-text" wrapText="true"/>
+                <Label fx:id="detailsNotesLabel" text="" styleClass="task-details-text" wrapText="true"/>
+                <Pane VBox.vgrow="ALWAYS"/>
+                <Button fx:id="editDetailsBtn"
+                        text="Edit Task"
+                        onAction="#editSelectedTask"
+                        maxWidth="Infinity"
+                        styleClass="tasks-button"/>
+                <Button fx:id="deleteDetailsBtn"
+                        text="Delete Task"
+                        onAction="#deleteSelectedTask"
+                        maxWidth="Infinity"
+                        styleClass="tasks-danger-button"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="12">
+            <TextField fx:id="titleField"
+                       promptText="Task Title"
+                       styleClass="tasks-field"/>
+
+            <TextField fx:id="addressField"
+                       promptText="Address (optional)"
+                       styleClass="tasks-field"/>
+
+            <DatePicker fx:id="dueDatePicker" styleClass="tasks-date-picker"/>
+
+            <TextField fx:id="timeField"
+                       promptText="Time (HH:MM or 2:30 PM)"
+                       styleClass="tasks-field"/>
+
+            <CheckBox fx:id="importantCheckBox"
+                      text="Important"
+                      styleClass="tasks-count"/>
+
+            <FlowPane hgap="12" vgap="12">
+                <Button fx:id="addMapBtn"
+                        text="Add (Use Map Pin)"
+                        onAction="#addTaskFromMap"
+                        styleClass="tasks-button"/>
+
+                <Button fx:id="addAddressBtn"
+                        text="Add (From Address)"
+                        onAction="#addTaskFromAddress"
+                        styleClass="tasks-button"/>
+
+                <Button fx:id="pickLocationBtn"
+                        text="Pick Location on Map"
+                        onAction="#pickLocationOnMap"
+                        styleClass="tasks-button"/>
+
+                <Button fx:id="deleteBtn"
+                        text="Delete Selected"
+                        onAction="#deleteSelectedTask"
+                        styleClass="tasks-danger-button"/>
+
+                <Button fx:id="recoverDeletedBtn"
+                        text="Recover Deleted Task"
+                        onAction="#recoverDeletedTask"
+                        styleClass="tasks-button"/>
+
+                <Button fx:id="toggleImportantBtn"
+                        text="Flag Important"
+                        onAction="#toggleSelectedImportant"
+                        styleClass="tasks-button"/>
+            </FlowPane>
+
+            <Label fx:id="taskCountLabel" text="Tasks: 0" styleClass="tasks-count"/>
+        </VBox>
+    </VBox>
+</VBox>

@@ -1,0 +1,676 @@
+/* ═══════════════════════════════════════════════════════════════════
+   GeoTagged — Main Screen UI  |  Deep Forest Green Theme
+   JavaFX-compatible CSS | White fonts | 3D depth system
+   ═══════════════════════════════════════════════════════════════════ */
+
+
+/* ── ROOT ────────────────────────────────────────────────────────── */
+.main-root {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 100% 100%, #030f06, #061a09, #041208),
+        radial-gradient(center 15% 75%, radius 55%, #1a5c28 0%, transparent 100%),
+        radial-gradient(center 90% 15%, radius 40%, #0e4a1e 0%, transparent 100%),
+        radial-gradient(center 50% 50%, radius 80%, transparent 60%, #010804 100%);
+    -fx-background-insets: 0, 0, 0, 0;
+    -fx-background-radius: 0, 0, 0, 0;
+}
+
+
+/* ── TOP BAR ─────────────────────────────────────────────────────── */
+.top-bar {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%,
+            rgba(255,255,255,0.11) 0%,
+            rgba(10,40,18,0.55)   100%
+        );
+    -fx-border-color:
+        transparent
+        transparent
+        rgba(50,180,80,0.20)
+        transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect:
+        dropshadow(gaussian, rgba(0,15,5,0.88), 18, 0.25, 0, 6),
+        dropshadow(gaussian, rgba(20,120,50,0.16), 30, 0.12, 0, 2);
+}
+
+.app-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect:
+        dropshadow(gaussian, rgba(80,220,120,0.85), 16, 0.52, 0, 0),
+        dropshadow(gaussian, rgba(30,160,65,0.48),  30, 0.22, 0, 2);
+}
+
+.exit-button {
+    -fx-pref-height: 34px;
+    -fx-pref-width: 80px;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%,
+            rgba(180,60,60,0.30) 0%,
+            rgba(140,30,30,0.44) 100%
+        );
+    -fx-background-radius: 8;
+    -fx-border-color:
+        rgba(255,130,130,0.40)
+        rgba(140,40,40,0.62)
+        rgba(100,20,20,0.78)
+        rgba(210,110,110,0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-effect:
+        dropshadow(gaussian, rgba(150,20,20,0.62), 10, 0.28, 0, 4);
+}
+
+.exit-button:hover {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%,
+            rgba(220,80,80,0.40) 0%,
+            rgba(170,40,40,0.58) 100%
+        );
+    -fx-text-fill: white;
+    -fx-effect:
+        dropshadow(gaussian, rgba(200,30,30,0.78), 14, 0.32, 0, 5);
+}
+
+.exit-button:pressed {
+    -fx-translate-y: 1;
+    -fx-effect:
+        innershadow(gaussian, rgba(0,0,0,0.62), 6, 0.38, 0, 2);
+}
+
+
+/* ── SIDEBAR ─────────────────────────────────────────────────────── */
+.sidebar {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 100% 0%,
+            rgba(3,14,6,0.94)  0%,
+            rgba(6,20,10,0.82) 100%
+        );
+    -fx-border-color:
+        transparent
+        rgba(50,180,80,0.16)
+        transparent
+        transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-pref-width: 170px;
+    -fx-effect:
+        dropshadow(gaussian, rgba(0,12,4,0.72), 20, 0.20, 8, 0);
+}
+
+
+/* ── NAV BUTTONS ─────────────────────────────────────────────────── */
+.nav-button {
+    -fx-pref-height: 44px;
+    -fx-pref-width: 148px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%,
+            rgba(255,255,255,0.04) 0%,
+            rgba(10,40,18,0.10)   100%
+        );
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: none;
+    -fx-padding: 0 0 0 16;
+}
+
+.nav-button:hover {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%,
+            rgba(50,180,80,0.20)  0%,
+            rgba(20,110,42,0.26) 100%
+        );
+    -fx-border-color:
+        rgba(60,200,90,0.36)
+        rgba(25,110,45,0.26)
+        rgba(18,90,35,0.22)
+        rgba(60,200,90,0.36);
+    -fx-text-fill: white;
+    -fx-effect:
+        dropshadow(gaussian, rgba(20,140,50,0.45), 12, 0.28, 0, 0);
+}
+
+.nav-button:pressed {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%,
+            rgba(14,80,28,0.38) 0%,
+            rgba(38,140,65,0.24) 100%
+        );
+    -fx-effect:
+        innershadow(gaussian, rgba(0,10,2,0.72), 8, 0.40, 0, 3);
+    -fx-translate-y: 1;
+}
+
+.nav-button-active {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%,
+            rgba(60,200,90,0.30)  0%,
+            rgba(34,139,60,0.36) 100%
+        );
+    -fx-border-color:
+        rgba(100,230,130,0.52)
+        rgba(35,140,62,0.30)
+        rgba(22,110,44,0.26)
+        rgba(100,230,130,0.52);
+    -fx-text-fill: white;
+    -fx-effect:
+        dropshadow(gaussian, rgba(34,139,60,0.55), 16, 0.32, 0, 0),
+        innershadow(gaussian, rgba(0,10,2,0.35), 4, 0.25, 0, 1);
+}
+
+
+/* ── LOGOUT BUTTON ───────────────────────────────────────────────── */
+.logout-button {
+    -fx-pref-height: 42px;
+    -fx-pref-width: 148px;
+    -fx-alignment: CENTER;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%,
+            rgba(180,60,60,0.24) 0%,
+            rgba(130,25,25,0.40) 100%
+        );
+    -fx-background-radius: 10;
+    -fx-border-color:
+        rgba(220,100,100,0.38)
+        rgba(130,35,35,0.58)
+        rgba(100,18,18,0.72)
+        rgba(200,90,90,0.28);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect:
+        dropshadow(gaussian, rgba(140,15,15,0.56), 12, 0.28, 0, 5);
+}
+
+.logout-button:hover {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%,
+            rgba(210,75,75,0.38) 0%,
+            rgba(160,35,35,0.52) 100%
+        );
+    -fx-text-fill: white;
+    -fx-effect:
+        dropshadow(gaussian, rgba(200,25,25,0.72), 16, 0.32, 0, 6);
+}
+
+.logout-button:pressed {
+    -fx-translate-y: 1;
+    -fx-effect:
+        innershadow(gaussian, rgba(0,0,0,0.65), 7, 0.40, 0, 3);
+}
+
+
+/* ── CENTER AREA ─────────────────────────────────────────────────── */
+.center-area {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 100% 100%,
+            rgba(6,22,10,0.55) 0%,
+            rgba(3,14,6,0.45) 100%
+        );
+    -fx-border-color:
+        rgba(40,140,65,0.12)
+        transparent
+        transparent
+        transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.welcome-label {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 18px;
+    -fx-text-fill: rgba(200,240,210,0.42);
+    -fx-effect:
+        dropshadow(gaussian, rgba(30,140,55,0.28), 10, 0.20, 0, 0);
+}
+.center-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.center-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.center-scroll .scroll-bar:vertical {
+    -fx-background-color: rgba(255,255,255,0.06);
+}
+
+.center-scroll .thumb {
+    -fx-background-color: rgba(120,220,140,0.35);
+    -fx-background-radius: 8;
+}
+.tasks-root {
+    -fx-background-color: transparent;
+}
+
+.tasks-card {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-background-radius: 22;
+    -fx-border-color: rgba(255,255,255,0.14);
+    -fx-border-radius: 22;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 20, 0.18, 0, 6);
+}
+
+.tasks-title {
+    -fx-text-fill: white;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.tasks-list {
+    -fx-pref-height: 280px;
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(255,255,255,0.10);
+    -fx-border-radius: 16;
+    -fx-padding: 8;
+}
+
+.tasks-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-padding: 12 10 12 10;
+    -fx-font-size: 14px;
+}
+
+.tasks-list .list-cell:filled:selected {
+    -fx-background-color: rgba(80,180,100,0.30);
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+}
+
+.tasks-field,
+.tasks-date-picker {
+    -fx-pref-height: 44px;
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%, rgba(6,24,10,0.96), rgba(12,42,20,0.90));
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(90,210,115,0.20);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(220,235,225,0.46);
+    -fx-highlight-fill: rgba(80,180,100,0.42);
+    -fx-highlight-text-fill: white;
+}
+
+.tasks-field:focused,
+.tasks-date-picker:focused {
+    -fx-border-color: rgba(110,230,135,0.55);
+    -fx-effect: dropshadow(gaussian, rgba(60,200,90,0.22), 10, 0.24, 0, 0);
+}
+
+.tasks-date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(220,235,225,0.46);
+}
+
+.tasks-date-picker > .arrow-button {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-background-radius: 0 12 12 0;
+}
+
+.tasks-date-picker > .arrow-button > .arrow {
+    -fx-background-color: rgba(230,245,235,0.82);
+}
+
+.tasks-button {
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #3e9b57, #246b38);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 10 16 10 16;
+    -fx-cursor: hand;
+}
+
+.tasks-button:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #4caf67, #2d7c43);
+}
+
+.tasks-danger-button {
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #b44949, #7d2727);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 10 16 10 16;
+    -fx-cursor: hand;
+}
+
+.tasks-danger-button:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #c95a5a, #923232);
+}
+
+.tasks-count {
+    -fx-text-fill: rgba(220,235,225,0.75);
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.task-details-panel {
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(255,255,255,0.12);
+    -fx-border-radius: 14;
+    -fx-padding: 16;
+}
+
+.task-details-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.task-details-text {
+    -fx-text-fill: rgba(220,235,225,0.82);
+    -fx-font-size: 13px;
+}
+
+.settings-combo {
+    -fx-pref-height: 44px;
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%, rgba(6,24,10,0.96), rgba(12,42,20,0.90));
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(90,210,115,0.20);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-font-size: 14px;
+}
+
+.settings-combo .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+.settings-combo > .arrow-button > .arrow {
+    -fx-background-color: rgba(230,245,235,0.82);
+}
+
+.settings-combo .combo-box-popup .list-view {
+    -fx-background-color: #102c18;
+    -fx-border-color: rgba(90,210,115,0.22);
+}
+
+.settings-combo .combo-box-popup .list-cell {
+    -fx-background-color: #102c18;
+    -fx-text-fill: white;
+}
+
+.settings-combo .combo-box-popup .list-cell:hover,
+.settings-combo .combo-box-popup .list-cell:selected {
+    -fx-background-color: #246b38;
+}
+
+.tasks-sort-combo {
+    -fx-pref-height: 34px;
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%, rgba(6,24,10,0.96), rgba(12,42,20,0.90));
+    -fx-background-radius: 9;
+    -fx-border-color: rgba(90,210,115,0.24);
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-font-size: 13px;
+}
+
+.tasks-sort-combo .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+.tasks-sort-combo > .arrow-button > .arrow {
+    -fx-background-color: rgba(230,245,235,0.82);
+}
+
+.tasks-sort-combo .combo-box-popup .list-view {
+    -fx-background-color: #102c18;
+    -fx-border-color: rgba(90,210,115,0.22);
+}
+
+.tasks-sort-combo .combo-box-popup .list-cell {
+    -fx-background-color: #102c18;
+    -fx-text-fill: white;
+}
+
+.tasks-sort-combo .combo-box-popup .list-cell:hover,
+.tasks-sort-combo .combo-box-popup .list-cell:selected {
+    -fx-background-color: #246b38;
+}
+
+.map-toolbar {
+    -fx-padding: 0 0 0 0;
+}
+
+.map-toolbar-button {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%, rgba(18,70,32,0.98), rgba(8,38,16,0.96));
+    -fx-text-fill: white;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(90,210,115,0.28);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,18,6,0.45), 8, 0.18, 0, 3);
+}
+
+.map-toolbar-button:hover {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%, rgba(38,130,60,0.98), rgba(18,70,32,0.96));
+    -fx-border-color: rgba(120,235,145,0.44);
+}
+
+.map-toolbar-button:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: innershadow(gaussian, rgba(0,10,3,0.80), 6, 0.35, 0, 2);
+}
+
+.app-logo {
+    -fx-effect:
+        dropshadow(gaussian, rgba(90,240,130,0.72), 14, 0.44, 0, 0),
+        dropshadow(gaussian, rgba(0,20,8,0.70), 12, 0.22, 0, 4);
+}
+
+.main-root-light {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 100% 100%, #f3fbf5, #dcefe2, #f8fff9);
+}
+
+.main-root-light .top-bar {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%, rgba(255,255,255,0.92), rgba(218,240,225,0.88));
+    -fx-border-color: transparent transparent rgba(50,120,70,0.18) transparent;
+    -fx-effect: dropshadow(gaussian, rgba(40,80,50,0.18), 16, 0.18, 0, 5);
+}
+
+.main-root-light .app-title {
+    -fx-text-fill: #102315;
+    -fx-effect: dropshadow(gaussian, rgba(80,180,105,0.26), 10, 0.25, 0, 0);
+}
+
+.main-root-light .sidebar {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 100% 0%, rgba(238,250,241,0.96), rgba(218,240,225,0.92));
+    -fx-border-color: transparent rgba(40,120,60,0.16) transparent transparent;
+    -fx-effect: dropshadow(gaussian, rgba(30,70,40,0.16), 18, 0.14, 5, 0);
+}
+
+.main-root-light .nav-button {
+    -fx-text-fill: #102315;
+    -fx-background-color: rgba(255,255,255,0.35);
+}
+
+.main-root-light .nav-button:hover {
+    -fx-background-color: rgba(70,160,95,0.18);
+    -fx-border-color: rgba(50,130,70,0.28);
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .center-area {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 100% 100%, rgba(246,252,247,0.86), rgba(224,242,229,0.72));
+    -fx-border-color: rgba(40,120,60,0.12) transparent transparent transparent;
+}
+
+.main-root-light .welcome-label {
+    -fx-text-fill: rgba(20,60,30,0.58);
+}
+
+.main-root-light .tasks-card {
+    -fx-background-color: rgba(255,255,255,0.86);
+    -fx-border-color: rgba(30,120,60,0.18);
+    -fx-effect: dropshadow(gaussian, rgba(20,50,25,0.16), 18, 0.18, 0, 6);
+}
+
+.main-root-light .tasks-title {
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .tasks-list {
+    -fx-background-color: rgba(30,120,60,0.06);
+    -fx-border-color: rgba(30,120,60,0.14);
+}
+
+.main-root-light .tasks-list .list-cell {
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .tasks-list .list-cell:filled:selected {
+    -fx-background-color: rgba(80,180,100,0.25);
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .tasks-count {
+    -fx-text-fill: rgba(20,60,30,0.78);
+}
+
+.main-root-light .task-details-panel {
+    -fx-background-color: rgba(30,120,60,0.06);
+    -fx-border-color: rgba(30,120,60,0.14);
+}
+
+.main-root-light .task-details-title {
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .task-details-text {
+    -fx-text-fill: rgba(20,60,30,0.82);
+}
+
+.main-root-light .tasks-field,
+.main-root-light .tasks-date-picker {
+    -fx-background-color: rgba(255,255,255,0.94);
+    -fx-border-color: rgba(30,120,60,0.16);
+    -fx-text-fill: #102315;
+    -fx-prompt-text-fill: rgba(35,70,45,0.42);
+    -fx-effect: none;
+}
+
+.main-root-light .tasks-date-picker > .text-field {
+    -fx-text-fill: #102315;
+    -fx-prompt-text-fill: rgba(35,70,45,0.42);
+}
+
+.main-root-light .tasks-date-picker > .arrow-button {
+    -fx-background-color: rgba(30,120,60,0.08);
+}
+
+.main-root-light .tasks-date-picker > .arrow-button > .arrow {
+    -fx-background-color: rgba(20,60,30,0.72);
+}
+
+.main-root-light .settings-combo {
+    -fx-background-color: rgba(255,255,255,0.95);
+    -fx-border-color: rgba(30,120,60,0.14);
+}
+
+.main-root-light .settings-combo .list-cell {
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .settings-combo > .arrow-button > .arrow {
+    -fx-background-color: rgba(20,60,30,0.72);
+}
+
+.main-root-light .settings-combo .combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: rgba(30,120,60,0.18);
+}
+
+.main-root-light .settings-combo .combo-box-popup .list-cell {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .settings-combo .combo-box-popup .list-cell:hover,
+.main-root-light .settings-combo .combo-box-popup .list-cell:selected {
+    -fx-background-color: #dff0e5;
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .tasks-sort-combo {
+    -fx-background-color: rgba(255,255,255,0.95);
+    -fx-border-color: rgba(30,120,60,0.14);
+}
+
+.main-root-light .tasks-sort-combo .list-cell {
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .tasks-sort-combo > .arrow-button > .arrow {
+    -fx-background-color: rgba(20,60,30,0.72);
+}
+
+.main-root-light .tasks-sort-combo .combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: rgba(30,120,60,0.18);
+}
+
+.main-root-light .tasks-sort-combo .combo-box-popup .list-cell {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .tasks-sort-combo .combo-box-popup .list-cell:hover,
+.main-root-light .tasks-sort-combo .combo-box-popup .list-cell:selected {
+    -fx-background-color: #dff0e5;
+    -fx-text-fill: #102315;
+}
+
+.main-root-light .map-toolbar-button {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%, rgba(255,255,255,0.96), rgba(224,242,229,0.92));
+    -fx-text-fill: #102315;
+    -fx-border-color: rgba(30,120,60,0.22);
+    -fx-effect: dropshadow(gaussian, rgba(20,50,25,0.12), 8, 0.14, 0, 2);
+}
+
+.main-root-light .map-toolbar-button:hover {
+    -fx-background-color:
+        linear-gradient(from 0% 0% to 0% 100%, rgba(232,248,236,0.98), rgba(204,232,213,0.95));
+}

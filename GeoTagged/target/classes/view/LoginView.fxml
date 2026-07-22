@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="app.LoginController"
+           stylesheets="@../styles/login.css"
+           styleClass="login-root">
+
+    <VBox alignment="CENTER" spacing="16" maxWidth="360" styleClass="login-card">
+        <padding>
+            <Insets top="30" right="30" bottom="30" left="30"/>
+        </padding>
+
+        <ImageView fitWidth="96" fitHeight="96" preserveRatio="true" smooth="true" styleClass="login-icon">
+            <image>
+                <Image url="@../GeoTaggedIcon.png"/>
+            </image>
+        </ImageView>
+
+        <Label text="GeoTagged" styleClass="login-title"/>
+        <Label text="Sign in to your account" styleClass="login-subtitle"/>
+
+        <VBox spacing="6" maxWidth="Infinity">
+            <Label text="Username" styleClass="input-label"/>
+            <TextField fx:id="usernameField"
+                       promptText="Enter your username"
+                       maxWidth="Infinity"
+                       styleClass="login-field"/>
+        </VBox>
+
+        <VBox spacing="6" maxWidth="Infinity">
+            <Label text="Password" styleClass="input-label"/>
+            <PasswordField fx:id="passwordField"
+                           promptText="Enter your password"
+                           maxWidth="Infinity"
+                           styleClass="login-field"/>
+        </VBox>
+
+        <Button text="Login" onAction="#handleLogin" defaultButton="true" maxWidth="Infinity" styleClass="login-button"/>
+
+        <Label fx:id="statusLabel" text="" wrapText="true" styleClass="status-label"/>
+    </VBox>
+</StackPane>

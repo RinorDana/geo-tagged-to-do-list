@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="app.MainScreenController"
+            stylesheets="@../styles/main.css"
+            styleClass="main-root"
+            prefWidth="900" prefHeight="580">
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="top-bar">
+            <padding>
+                <Insets top="14" right="16" bottom="14" left="18"/>
+            </padding>
+            <ImageView fitWidth="34" fitHeight="34" preserveRatio="true" smooth="true" styleClass="app-logo">
+                <image>
+                    <Image url="@../GeoTaggedIcon.png"/>
+                </image>
+            </ImageView>
+            <Label text="GeoTagged" styleClass="app-title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button fx:id="exitBtn" text="Exit" onAction="#exitApp" styleClass="exit-button"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="8" styleClass="sidebar">
+            <padding>
+                <Insets top="20" right="12" bottom="16" left="12"/>
+            </padding>
+            <Button fx:id="mapBtn" text="Map" onAction="#showMap" styleClass="nav-button"/>
+            <Button fx:id="profileBtn" text="Profile" onAction="#showProfile" styleClass="nav-button"/>
+            <Button fx:id="tasksBtn" text="Tasks" onAction="#showTasks" styleClass="nav-button"/>
+            <Button fx:id="settingsBtn" text="Settings" onAction="#showSettings" styleClass="nav-button"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Button fx:id="logoutBtn" text="Logout" onAction="#logout" styleClass="logout-button"/>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fx:id="centerScrollPane"
+                    fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    styleClass="center-scroll">
+            <content>
+                <StackPane fx:id="centerContainer" styleClass="center-area">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+                    <Label text="Select an option from the left menu to get started."
+                           styleClass="welcome-label"/>
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
